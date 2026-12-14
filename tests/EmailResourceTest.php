@@ -12,12 +12,12 @@ use Cloudmazing\FilamentEmailLog\Filament\Resources\EmailResource;
 use Cloudmazing\FilamentEmailLog\Models\Email;
 
 it('redirects on non logged users', function () {
-    $this->get(Config::get('filament.path'))
+    $this->get(filament()->getDefaultPanel()->getUrl())
         ->assertRedirect();
 });
 
 it('shows dashboard to logged users', function () {
-    actingAs($this->adminUser)->get(Config::get('filament.path'))->assertSuccessful();
+    actingAs($this->adminUser)->followingRedirects()->get(filament()->getDefaultPanel()->getUrl())->assertSuccessful();
 });
 
 it('can render EmailResourcePage', function () {
@@ -37,7 +37,7 @@ it('can display an email', function () {
     $email = Email::where('to', $recipient)->first();
 
     actingAs($this->adminUser)
-        ->get(EmailResource::getUrl('view', $email->id))
+        ->get(EmailResource::getUrl('view', ['record' => $email->id]))
         ->assertSee($recipient)
         ->assertSee($subject);
 });

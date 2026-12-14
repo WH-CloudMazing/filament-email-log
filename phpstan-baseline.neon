@@ -1,0 +1,19 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Parameter \#1 \$view of method Filament\\Support\\Components\\ViewComponent\:\:view\(\) expects view\-string\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Filament/Resources/EmailResource.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: src/Listeners/FilamentEmailLogger.php
+
+		-
+			message: '#^Method Cloudmazing\\FilamentEmailLog\\Models\\Email\:\:log\(\) should return static\(Cloudmazing\\FilamentEmailLog\\Models\\Email\) but returns Cloudmazing\\FilamentEmailLog\\Models\\Email\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Models/Email.php

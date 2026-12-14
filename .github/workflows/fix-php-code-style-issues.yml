@@ -1,6 +1,9 @@
 name: Fix PHP code style issues
 
-on: [push]
+# Only on main: an automatic commit on a pull request branch would change the commit that was reviewed and tested.
+on:
+  push:
+    branches: [main]
 
 jobs:
   php-code-styling:
