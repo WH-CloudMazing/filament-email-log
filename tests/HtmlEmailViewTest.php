@@ -53,5 +53,5 @@ it('sandboxes the HTML preview so a script in the mail body cannot run', functio
 
     // Only an empty sandbox applies every restriction: any allow-* token gives something back.
     expect($attributes)->toHaveKey('sandbox');
-    expect(trim($attributes['sandbox']))->toBe('');
+    expect($attributes['sandbox'])->toBe('');
 });
