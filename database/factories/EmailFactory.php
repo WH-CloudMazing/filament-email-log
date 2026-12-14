@@ -2,8 +2,8 @@
 
 namespace Cloudmazing\FilamentEmailLog\Database\Factories;
 
-use Illuminate\Database\Eloquent\Factories\Factory;
 use Cloudmazing\FilamentEmailLog\Models\Email;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
 class EmailFactory extends Factory
 {

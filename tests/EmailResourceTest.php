@@ -1,15 +1,16 @@
 <?php
 
+use Cloudmazing\FilamentEmailLog\Filament\Resources\EmailResource;
+use Cloudmazing\FilamentEmailLog\Models\Email;
 use Faker\Factory;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Mail;
+
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\artisan;
 use function Pest\Laravel\assertDatabaseHas;
 use function Pest\Laravel\assertDatabaseMissing;
 use function Pest\Laravel\travel;
-use Cloudmazing\FilamentEmailLog\Filament\Resources\EmailResource;
-use Cloudmazing\FilamentEmailLog\Models\Email;
 
 it('redirects on non logged users', function () {
     $this->get(filament()->getDefaultPanel()->getUrl())

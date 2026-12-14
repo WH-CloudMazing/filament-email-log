@@ -20,7 +20,7 @@ class TestPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
-            ->plugin(new FilamentEmailLogPlugin())
+            ->plugin(new FilamentEmailLogPlugin)
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,

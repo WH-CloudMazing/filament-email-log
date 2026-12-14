@@ -4,6 +4,8 @@ namespace Cloudmazing\FilamentEmailLog\Tests;
 
 use BladeUI\Heroicons\BladeHeroiconsServiceProvider;
 use BladeUI\Icons\BladeIconsServiceProvider;
+use Cloudmazing\FilamentEmailLog\FilamentEmailLogServiceProvider;
+use Cloudmazing\FilamentEmailLog\Tests\Models\User;
 use Filament\Actions\ActionsServiceProvider;
 use Filament\FilamentServiceProvider;
 use Filament\Forms\FormsServiceProvider;
@@ -16,11 +18,10 @@ use Filament\Tables\TablesServiceProvider;
 use Filament\Widgets\WidgetsServiceProvider;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Foundation\Application;
 use Livewire\LivewireServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
 use RyanChandler\BladeCaptureDirective\BladeCaptureDirectiveServiceProvider;
-use Cloudmazing\FilamentEmailLog\FilamentEmailLogServiceProvider;
-use Cloudmazing\FilamentEmailLog\Tests\Models\User;
 
 class TestCase extends Orchestra
 {
@@ -80,7 +81,7 @@ class TestCase extends Orchestra
     /**
      * Set up the database.
      *
-     * @param  \Illuminate\Foundation\Application  $app
+     * @param  Application  $app
      */
     protected function setUpDatabase($app)
     {
@@ -92,6 +93,6 @@ class TestCase extends Orchestra
 
         $this->adminUser = User::create(['email' => 'admin@domain.com', 'name' => 'Admin']);
 
-        //self::$migration->up();
+        // self::$migration->up();
     }
 }

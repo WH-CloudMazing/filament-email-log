@@ -2,6 +2,7 @@
 
 use Cloudmazing\FilamentEmailLog\Filament\Resources\EmailResource;
 use Cloudmazing\FilamentEmailLog\Models\Email;
+
 use function Pest\Laravel\actingAs;
 
 /**
@@ -11,7 +12,7 @@ use function Pest\Laravel\actingAs;
  */
 function htmlPreviewIframeAttributes(string $pageHtml): array
 {
-    $document = new DOMDocument();
+    $document = new DOMDocument;
     @$document->loadHTML($pageHtml);
 
     $iframes = $document->getElementsByTagName('iframe');

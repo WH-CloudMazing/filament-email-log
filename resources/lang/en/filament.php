@@ -3,8 +3,8 @@
 return [
 
     'resources' => [
-        'email'     => 'Email',
-        'emails'    => 'Emails',
+        'email' => 'Email',
+        'emails' => 'Emails',
     ],
 
     'fields' => [

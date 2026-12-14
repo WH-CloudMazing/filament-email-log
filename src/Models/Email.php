@@ -2,10 +2,12 @@
 
 namespace Cloudmazing\FilamentEmailLog\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Prunable;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Config;
 
 /**
@@ -23,7 +25,7 @@ use Illuminate\Support\Facades\Config;
  * @property string|null $mailer
  * @property string|null $mailable_subject_type
  * @property int|null $mailable_subject_id
- * @property \Illuminate\Support\Carbon|null $created_at
+ * @property Carbon|null $created_at
  * @property-read Model|null $mailableSubject
  */
 class Email extends Model
@@ -38,7 +40,7 @@ class Email extends Model
     /**
      * Get the prunable model query.
      *
-     * @return \Illuminate\Database\Eloquent\Builder
+     * @return Builder
      */
     public function prunable()
     {
