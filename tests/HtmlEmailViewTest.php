@@ -27,9 +27,9 @@ function htmlPreviewIframeAttributes(string $mailBody): array
         ->container(ComponentContainer::make($livewire)->statePath('data'));
 
     // Outside a web request no middleware shares the validation errors the field wrapper reads.
-    view()->share('errors', new ViewErrorBag());
+    view()->share('errors', new ViewErrorBag);
 
-    $document = new DOMDocument();
+    $document = new DOMDocument;
     @$document->loadHTML($field->toHtml());
 
     $iframes = $document->getElementsByTagName('iframe');

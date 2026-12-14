@@ -2,8 +2,8 @@
 
 namespace Cloudmazing\FilamentEmailLog\Filament\Resources\EmailResource\Pages;
 
-use Filament\Resources\Pages\ListRecords;
 use Cloudmazing\FilamentEmailLog\Filament\Resources\EmailResource;
+use Filament\Resources\Pages\ListRecords;
 use Illuminate\Support\Facades\Config;
 
 class ListEmails extends ListRecords

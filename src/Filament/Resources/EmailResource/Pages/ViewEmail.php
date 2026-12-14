@@ -2,8 +2,8 @@
 
 namespace Cloudmazing\FilamentEmailLog\Filament\Resources\EmailResource\Pages;
 
-use Filament\Resources\Pages\ViewRecord;
 use Cloudmazing\FilamentEmailLog\Filament\Resources\EmailResource;
+use Filament\Resources\Pages\ViewRecord;
 use Illuminate\Support\Facades\Config;
 
 class ViewEmail extends ViewRecord

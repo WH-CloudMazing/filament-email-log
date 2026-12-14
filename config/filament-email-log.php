@@ -1,14 +1,17 @@
 <?php
 
+use Cloudmazing\FilamentEmailLog\Filament\Resources\EmailResource;
+use Cloudmazing\FilamentEmailLog\Models\Email;
+
 // config for Cloudmazing/FilamentEmailLog
 return [
 
     'models' => [
-        'email' => \Cloudmazing\FilamentEmailLog\Models\Email::class,
+        'email' => Email::class,
     ],
 
     'resource' => [
-        'class' => \Cloudmazing\FilamentEmailLog\Filament\Resources\EmailResource::class,
+        'class' => EmailResource::class,
         'group' => null,
         'sort' => null,
     ],

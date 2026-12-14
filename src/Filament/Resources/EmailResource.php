@@ -2,6 +2,8 @@
 
 namespace Cloudmazing\FilamentEmailLog\Filament\Resources;
 
+use Cloudmazing\FilamentEmailLog\Filament\Resources\EmailResource\Pages\ListEmails;
+use Cloudmazing\FilamentEmailLog\Filament\Resources\EmailResource\Pages\ViewEmail;
 use Filament\Forms\Components\Fieldset;
 use Filament\Forms\Components\Tabs;
 use Filament\Forms\Components\Tabs\Tab;
@@ -10,11 +12,9 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\ViewField;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
-use Filament\Tables\Table;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
 use Illuminate\Support\Facades\Config;
-use Cloudmazing\FilamentEmailLog\Filament\Resources\EmailResource\Pages\ListEmails;
-use Cloudmazing\FilamentEmailLog\Filament\Resources\EmailResource\Pages\ViewEmail;
 
 class EmailResource extends Resource
 {
