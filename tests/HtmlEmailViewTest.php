@@ -51,11 +51,7 @@ it('sandboxes the HTML preview so a script in the mail body cannot run', functio
     // The mail body is shown in the frame, and only there.
     expect($attributes['srcdoc'])->toContain($mailBody);
 
+    // Only an empty sandbox applies every restriction: any allow-* token gives something back.
     expect($attributes)->toHaveKey('sandbox');
-
-    $tokens = preg_split('/\s+/', strtolower($attributes['sandbox']), -1, PREG_SPLIT_NO_EMPTY);
-
-    expect($tokens)
-        ->not->toContain('allow-scripts')
-        ->not->toContain('allow-same-origin');
+    expect(trim($attributes['sandbox']))->toBe('');
 });
