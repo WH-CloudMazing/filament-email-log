@@ -2,9 +2,9 @@
 
 namespace Cloudmazing\FilamentEmailLog\Providers;
 
+use Cloudmazing\FilamentEmailLog\Listeners\FilamentEmailLogger;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider;
 use Illuminate\Mail\Events\MessageSent;
-use Cloudmazing\FilamentEmailLog\Listeners\FilamentEmailLogger;
 
 class EmailMessageServiceProvider extends EventServiceProvider
 {
