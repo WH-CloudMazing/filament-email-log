@@ -2,6 +2,18 @@
 
 All notable changes to `filament-email-log` will be documented in this file.
 
+## 1.0.7 - 2026-12-14
+
+Security fix for the 1.x line (Filament 3): the HTML email preview now renders inside a sandboxed iframe (`sandbox=""`). Scripts in a logged email no longer run in the admin panel's origin. Same fix as 2.0.1.
+
+**Upgrade notes**
+
+- If your app published the view (`resources/views/vendor/filament-email-log/HtmlEmailView.blade.php` or similar), your copy has no sandbox: delete it or publish it again.
+- Links in the preview no longer open and forms in an email no longer submit. This is intended.
+- Apps with their own EmailResource and view are not affected by this change; check your own view for the same issue.
+
+Also: CI for the 1.x branch (tests, PHPStan, styling) (#6).
+
 ## 2.0.1 - 2026-12-14
 
 Security fix: the HTML email preview now renders inside a sandboxed iframe (`sandbox=""`). Scripts in a logged email no longer run in the admin panel's origin.
