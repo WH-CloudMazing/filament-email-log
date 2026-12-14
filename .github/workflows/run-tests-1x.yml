@@ -1,0 +1,31 @@
+name: run-tests-1x
+
+# The 1.x line (Filament 3) is not covered by run-tests.yml, which targets main only.
+# Only tests/HtmlEmailViewTest.php runs here: six older tests were already broken
+# at tag 1.0.6 and are out of scope for the sandbox backport.
+
+on:
+  push:
+    branches: [1.x, fix/1x-sandbox-email-iframe]
+  pull_request:
+    branches: [1.x]
+
+jobs:
+  test:
+    name: pest (html preview sandbox) - PHP 8.3
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: dom, mbstring, intl, sqlite, pdo_sqlite
+          coverage: none
+
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Run HTML preview test
+        run: vendor/bin/pest tests/HtmlEmailViewTest.php
